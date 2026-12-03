@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Задачи по коллекциям Python: list, set, dict, tuple</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #18202c;
+      --muted: #5c687a;
+      --border: #dfe5ee;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --easy-bg: #ecfdf5;
+      --easy-text: #047857;
+      --mid-bg: #fffbeb;
+      --mid-text: #b45309;
+      --hard-bg: #fef2f2;
+      --hard-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tabs, .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tab-btn, .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active, .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: #0f172a;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .section-count {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .task-card:hover {
+      border-color: #c5d1e3;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .task-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .task-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-easy {
+      background: var(--easy-bg);
+      color: var(--easy-text);
+    }
+
+    .badge-mid {
+      background: var(--mid-bg);
+      color: var(--mid-text);
+    }
+
+    .badge-hard {
+      background: var(--hard-bg);
+      color: var(--hard-text);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .task-desc {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .controls, .btn, .copy-btn {
+        display: none !important;
+      }
+      .section {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .task-card {
+        display: block !important;
+        break-inside: avoid;
+        box-shadow: none;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Коллекции Python: <code>list</code>, <code>set</code>, <code>dict</code>, <code>tuple</code></h1>
+        <p class="subtitle">40 задач с ростом сложности и примерами коллекций от 6 элементов</p>
+      </div>
+      <button class="btn" onclick="window.print()">Печать / В PDF</button>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Выбор коллекции">
+        <button class="tab-btn active" data-topic="all">Все (40)</button>
+        <button class="tab-btn" data-topic="list">Списки (list)</button>
+        <button class="tab-btn" data-topic="set">Множества (set)</button>
+        <button class="tab-btn" data-topic="dict">Словари (dict)</button>
+        <button class="tab-btn" data-topic="tuple">Кортежи (tuple)</button>
+      </div>
+
+      <div class="filters" role="group" aria-label="Фильтр по сложности">
+        <button class="filter-btn active" data-diff="all">Любая сложность</button>
+        <button class="filter-btn" data-diff="easy">Лёгкие (1–3)</button>
+        <button class="filter-btn" data-diff="mid">Средние (4–7)</button>
+        <button class="filter-btn" data-diff="hard">Выше среднего (8–10)</button>
+      </div>
+    </div>
+
+    <main id="app"></main>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        id: "list",
+        title: "1. Списки (list)",
+        tasks: [
+          {
+            n: 1,
+            diff: "easy",
+            title: "Первый и последний элемент",
+            text: "Дан список nums = [10, 20, 30, 40, 50, 60, 70]. Выведите первый элемент, последний элемент и сумму этих двух чисел."
+          },
+          {
+            n: 2,
+            diff: "easy",
+            title: "Добавление и удаление",
+            text: "Создайте пустой список покупок. Добавьте в него 6 товаров по очереди, затем удалите второй товар и выведите итоговый список."
+          },
+          {
+            n: 3,
+            diff: "easy",
+            title: "Срезы по краям",
+            text: "Дан список букв ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']. Получите новый список из первых трёх элементов и список из последних двух."
+          },
+          {
+            n: 4,
+            diff: "mid",
+            title: "Разворот и шаг",
+            text: "Дан список чисел от 1 до 10. Выведите элементы с чётными индексами, а затем весь список в обратном порядке с помощью срезов."
+          },
+          {
+            n: 5,
+            diff: "mid",
+            title: "Фильтрация чётных чисел",
+            text: "Дан список nums = [12, 7, 19, 24, 3, 8, 15, 30]. Сформируйте новый список, содержащий только чётные числа из исходного."
+          },
+          {
+            n: 6,
+            diff: "mid",
+            title: "Подсчёт и поиск",
+            text: "Дан список оценок grades = [5, 4, 3, 5, 2, 5, 4, 3, 5]. Подсчитайте, сколько раз встречается оценка 5, и найдите индекс первого вхождения оценки 4 (с учётом проверки наличия элемента)."
+          },
+          {
+            n: 7,
+            diff: "mid",
+            title: "Склейка и очистка",
+            text: "Даны списки a = [1, 2, 3, 2, 4, 1] и b = [3, 4, 5, 6, 1, 7]. Объедините их в один список без дубликатов (сохранив порядок первого появления), затем очистите список a методом .clear()."
+          },
+          {
+            n: 8,
+            diff: "hard",
+            title: "Сдвиг элементов",
+            text: "Дан список data = [1, 2, 3, 4, 5, 6, 7] и число k = 3. Сдвиньте элементы списка циклически вправо на k позиций."
+          },
+          {
+            n: 9,
+            diff: "hard",
+            title: "Второй максимум",
+            text: "Дан список nums = [45, 12, 89, 34, 89, 67, 23]. Найдите второе по величине число, не изменяя исходный список."
+          },
+          {
+            n: 10,
+            diff: "hard",
+            title: "Сжатие подряд идущих дубликатов",
+            text: "Дан список items = [1, 1, 2, 2, 2, 3, 1, 1, 4, 4, 4, 4]. Соберите новый список, в котором подряд идущие одинаковые элементы схлопнуты в один."
+          }
+        ]
+      },
+      {
+        id: "set",
+        title: "2. Множества (set)",
+        tasks: [
+          {
+            n: 1,
+            diff: "easy",
+            title: "Удаление дубликатов",
+            text: "Дан список имён names = ['Аня', 'Максим', 'Аня', 'Оля', 'Максим', 'Илья', 'Оля']. Преобразуйте его во множество и выведите количество уникальных имён."
+          },
+          {
+            n: 2,
+            diff: "easy",
+            title: "Проверка принадлежности",
+            text: "Дано множество ролей roles = {'admin', 'editor', 'viewer', 'moderator', 'analyst', 'guest'}. Проверьте, есть ли 'owner' и 'admin' во множестве."
+          },
+          {
+            n: 3,
+            diff: "easy",
+            title: "Добавление и безопасное удаление",
+            text: "Дано множество tags = {'python', 'sql', 'git', 'linux', 'docker', 'api'}. Добавьте элемент 'fastapi', затем попробуйте удалить элемент 'django' так, чтобы программа не упала с ошибкой KeyError."
+          },
+          {
+            n: 4,
+            diff: "mid",
+            title: "Общие интересы",
+            text: "Даны два множества хобби: h1 = {'шахматы', 'бег', 'кино', 'фото', 'кулинария', 'чтение'} и h2 = {'бег', 'музыка', 'кино', 'игры', 'чтение', 'велоспорт'}. Найдите хобби, которыми увлекаются оба."
+          },
+          {
+            n: 5,
+            diff: "mid",
+            title: "Уникальные для каждого",
+            text: "Для множеств h1 = {'шахматы', 'бег', 'кино', 'фото', 'кулинария', 'чтение'} и h2 = {'бег', 'музыка', 'кино', 'игры', 'чтение', 'велоспорт'} найдите элементы из h1 без h2, а также симметрическую разность."
+          },
+          {
+            n: 6,
+            diff: "mid",
+            title: "Проверка подмножества",
+            text: "Дан список требуемых навыков req = ['python', 'git', 'sql', 'docker', 'linux', 'pytest'] и множество кандидата skills = {'python', 'sql', 'git', 'docker', 'linux', 'pytest', 'redis'}. Определите, покрывает ли кандидат все требуемые навыки."
+          },
+          {
+            n: 7,
+            diff: "mid",
+            title: "Фильтрация списка через множество",
+            text: "Дан список слов words = ['это', 'новый', 'курс', 'по', 'python', 'и', 'он', 'очень', 'полезный'] и множество стоп-слов stop_words = {'это', 'по', 'и', 'он', 'в', 'на'}. Получите список слов не из стоп-слов, сохранив порядок."
+          },
+          {
+            n: 8,
+            diff: "hard",
+            title: "Общие элементы в трёх списках",
+            text: "Даны три списка: l1 = [1, 2, 3, 4, 5, 6, 7], l2 = [3, 4, 5, 6, 8, 9, 10], l3 = [0, 3, 5, 6, 11, 12, 13]. Найдите все числа, которые встречаются сразу во всех трёх списках."
+          },
+          {
+            n: 9,
+            diff: "hard",
+            title: "Потери при синхронизации",
+            text: "Даны списки ID вчера yesterday = [101, 102, 103, 104, 105, 106] и сегодня today = [102, 104, 106, 107, 108, 109]. Выведите: кто пришёл новый, кто ушёл и кто остался."
+          },
+          {
+            n: 10,
+            diff: "hard",
+            title: "Пары с заданной суммой",
+            text: "Дан список nums = [2, 7, 11, 15, -2, 8, 4, 6] и целевое число target = 9. Используя множество, найдите все уникальные пары чисел (a, b) (где a <= b), сумма которых равна target."
+          }
+        ]
+      },
+      {
+        id: "dict",
+        title: "3. Словари (dict)",
+        tasks: [
+          {
+            n: 1,
+            diff: "easy",
+            title: "Профиль пользователя",
+            text: "Дан словарь user = {'name': 'Алиса', 'age': 24, 'city': 'Москва', 'role': 'student', 'lang': 'ru', 'active': True}. Выведите значение 'name' и добавьте ключ 'email'."
+          },
+          {
+            n: 2,
+            diff: "easy",
+            title: "Безопасное чтение",
+            text: "Дан словарь настроек settings = {'font_size': 14, 'autosave': True, 'tab_size': 4, 'line_numbers': True, 'spellcheck': False, 'zoom': 100}. Получите значение по ключу 'theme' с помощью .get(), вернув 'light', если ключа нет."
+          },
+          {
+            n: 3,
+            diff: "easy",
+            title: "Обновление и удаление",
+            text: "Дан словарь inventory = {'pen': 15, 'book': 8, 'eraser': 12, 'ruler': 6, 'marker': 9, 'folder': 20}. Измените количество 'book' и удалите ключ 'eraser' с помощью .pop(), сохранив удалённое значение в переменную."
+          },
+          {
+            n: 4,
+            diff: "mid",
+            title: "Перебор ключей и значений",
+            text: "Дан словарь prices = {'apple': 120, 'banana': 80, 'milk': 150, 'bread': 65, 'cheese': 320, 'tea': 190}. Выведите строки вида apple: 120 и найдите суммарную стоимость всех позиций."
+          },
+          {
+            n: 5,
+            diff: "mid",
+            title: "Частотный словарь букв",
+            text: "Дана строка text = 'abracadabra!'. Подсчитайте, сколько раз встречается каждый символ (без учёта пробелов), и запишите результат в словарь."
+          },
+          {
+            n: 6,
+            diff: "mid",
+            title: "Инвертирование словаря",
+            text: "Дан словарь codes = {'ru': '+7', 'kz': '+77', 'by': '+375', 'uz': '+998', 'tj': '+992', 'kg': '+996'}. Постройте новый словарь {значение: ключ}."
+          },
+          {
+            n: 7,
+            diff: "mid",
+            title: "Слияние двух словарей",
+            text: "Даны два словаря баллов: t1 = {'Аня': 10, 'Борис': 8, 'Вера': 9, 'Глеб': 7, 'Даша': 10, 'Егор': 6} и t2 = {'Аня': 8, 'Борис': 9, 'Глеб': 8, 'Даша': 7, 'Егор': 9, 'Жанна': 10}. Объедините их так, чтобы при совпадении ключа баллы складывались."
+          },
+          {
+            n: 8,
+            diff: "hard",
+            title: "Группировка по первой букве",
+            text: "Дан список слов words = ['арбуз', 'апельсин', 'банан', 'берёза', 'вишня', 'волк', 'ананас', 'ветер']. Сформируйте словарь, где ключ — первая буква слова (в нижнем регистре), а значение — список слов на эту букву."
+          },
+          {
+            n: 9,
+            diff: "hard",
+            title: "Ключ с максимальным значением",
+            text: "Дан словарь scores = {'Аня': 85, 'Борис': 92, 'Вера': 92, 'Глеб': 78, 'Даша': 92, 'Егор': 81}. Найдите имя с наибольшим баллом и отдельно выведите всех лидеров."
+          },
+          {
+            n: 10,
+            diff: "hard",
+            title: "Самое частое слово в тексте",
+            text: "Дан текст text = 'код учит думать, код помогает решать задачи, и хороший код легко читать, а плохой код сложно менять'. Приведите его к нижнему регистру, уберите пунктуацию, посчитайте частоту слов и выведите топ-3 самых частых слова по убыванию частоты."
+          }
+        ]
+      },
+      {
+        id: "tuple",
+        title: "4. Кортежи (tuple)",
+        tasks: [
+          {
+            n: 1,
+            diff: "easy",
+            title: "Создание и индексация",
+            text: "Дан кортеж months = ('январь', 'февраль', 'март', 'апрель', 'май', 'июнь'). Выведите второй элемент и предпоследний элемент."
+          },
+          {
+            n: 2,
+            diff: "easy",
+            title: "Кортеж из одного элемента",
+            text: "Дан набор выражений (5), (5,), ('a'), ('a',), (0), (0,). Покажите разницу между одиночными значениями и кортежами из одного элемента с помощью type()."
+          },
+          {
+            n: 3,
+            diff: "easy",
+            title: "Распаковка кортежа",
+            text: "Дан кортеж coords = (15, -8, 4, 12, -3, 9). Распакуйте первые два элемента в переменные x и y и поменяйте их значения местами с помощью кортежного присваивания."
+          },
+          {
+            n: 4,
+            diff: "mid",
+            title: "Расширенная распаковка",
+            text: "Дан кортеж record = ('Иванов', 'Иван', 90, 85, 88, 92, 79, 95). Распакуйте фамилию, имя и все оценки в отдельный список grades с помощью *."
+          },
+          {
+            n: 5,
+            diff: "mid",
+            title: "Неизменяемость и вложенный список",
+            text: "Дан кортеж t = (1, 2, 3, 4, 5, ['a', 'b']). Попробуйте изменить число 1 (объясните ошибку TypeError), а затем добавьте 'c' и 'd' во вложенный список и посмотрите, что произойдёт с t."
+          },
+          {
+            n: 6,
+            diff: "mid",
+            title: "Функция возвращает кортеж",
+            text: "Напишите функцию min_max_avg(numbers) и проверьте её на списке nums = [14, 28, 9, 35, 19, 42]. Функция должна возвращать кортеж (минимум, максимум, среднее)."
+          },
+          {
+            n: 7,
+            diff: "mid",
+            title: "Сортировка списка кортежей",
+            text: "Дан список студентов students = [('Олег', 4.2), ('Мария', 4.9), ('Пётр', 4.5), ('Анна', 4.8), ('Игорь', 3.9), ('Софья', 4.7)]. Отсортируйте список по убыванию среднего балла."
+          },
+          {
+            n: 8,
+            diff: "hard",
+            title: "Ключ словаря",
+            text: "Дан словарь расстояний distances = {('Москва', 'Казань'): 820, ('Москва', 'СПб'): 710, ('Казань', 'Екатеринбург'): 950, ('СПб', 'Калининград'): 1100, ('Москва', 'Сочи'): 1620, ('Казань', 'Самара'): 360}. Обратитесь к расстоянию по паре городов и проверьте обратный порядок."
+          },
+          {
+            n: 9,
+            diff: "hard",
+            title: "Фильтрация и распаковка",
+            text: "Дан список кортежей orders = [('мышь', 900, 6), ('клавиатура', 2500, 2), ('коврик', 450, 8), ('кабель', 300, 12), ('вебкамера', 3200, 1), ('наушники', 1800, 5)]. Выведите название и общую стоимость (цена * количество) только для позиций с количеством больше 3."
+          },
+          {
+            n: 10,
+            diff: "hard",
+            title: "Нормализация пар координат",
+            text: "Дан список отрезков segments = [(0, 0, 3, 4), (1, 1, 1, 6), (2, 3, 5, 7), (0, 0, 1, 1), (4, 2, 10, 2), (2, 2, 8, 10)]. Вычислите длину каждого отрезка по формуле евклидова расстояния и верните список кортежей (длина, (x1, y1, x2, y2)), отсортированный по возрастанию длины."
+          }
+        ]
+      }
+    ];
+
+    const DIFF_LABELS = {
+      easy: { label: "Лёгкая", cls: "badge-easy" },
+      mid: { label: "Средняя", cls: "badge-mid" },
+      hard: { label: "Выше среднего", cls: "badge-hard" }
+    };
+
+    const CODE_TOKENS = [
+      "nums", "coords", "data", "grades", "names", "roles", "tags", "h1", "h2",
+      "req", "skills", "words", "stop_words", "l1", "l2", "l3", "yesterday", "today",
+      "user", "settings", "inventory", "prices", "codes", "t1", "t2", "scores",
+      "months", "record", "min_max_avg", "numbers", "students", "distances",
+      "orders", "segments", "target", "text", "items",
+      "KeyError", "TypeError", ".clear()", ".get()", ".pop()", "type()",
+      "[10, 20, 30, 40, 50, 60, 70]",
+      "['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']",
+      "[12, 7, 19, 24, 3, 8, 15, 30]",
+      "[5, 4, 3, 5, 2, 5, 4, 3, 5]",
+      "[1, 2, 3, 2, 4, 1]",
+      "[3, 4, 5, 6, 1, 7]",
+      "[1, 2, 3, 4, 5, 6, 7]",
+      "[45, 12, 89, 34, 89, 67, 23]",
+      "[1, 1, 2, 2, 2, 3, 1, 1, 4, 4, 4, 4]",
+      "[2, 7, 11, 15, -2, 8, 4, 6]",
+      "[14, 28, 9, 35, 19, 42]",
+      "t = (1, 2, 3, 4, 5, ['a', 'b'])",
+      "(длина, (x1, y1, x2, y2))"
+    ];
+
+    function formatCode(text) {
+      let escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const sortedTokens = [...CODE_TOKENS].sort((a, b) => b.length - a.length);
+      for (const token of sortedTokens) {
+        const safeToken = token
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        escaped = escaped.replace(new RegExp(safeToken, "g"), `<code>${token}</code>`);
+      }
+      return escaped;
+    }
+
+    const app = document.getElementById("app");
+    let activeTopic = "all";
+    let activeDiff = "all";
+
+    function render() {
+      app.innerHTML = "";
+      DATA.forEach(sec => {
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "section";
+        sectionEl.dataset.topic = sec.id;
+        if (activeTopic !== "all" && activeTopic !== sec.id) {
+          sectionEl.classList.add("hidden");
+        }
+
+        const filteredTasks = sec.tasks.filter(t => activeDiff === "all" || t.diff === activeDiff);
+
+        sectionEl.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title">${formatCode(sec.title)}</h2>
+            <span class="section-count">Показано задач: ${filteredTasks.length} из ${sec.tasks.length}</span>
+          </div>
+          <div class="tasks-grid"></div>
+        `;
+
+        const grid = sectionEl.querySelector(".tasks-grid");
+        filteredTasks.forEach(task => {
+          const d = DIFF_LABELS[task.diff];
+          const card = document.createElement("article");
+          card.className = "task-card";
+          const plainForCopy = `${sec.title} — Задача ${task.n}. ${task.title}\n${task.text}`;
+          card.innerHTML = `
+            <div class="task-top">
+              <div class="task-meta">
+                <span class="task-num">#${task.n}</span>
+                <span class="task-title">${task.title}</span>
+                <span class="badge ${d.cls}">${d.label}</span>
+              </div>
+              <button class="copy-btn" type="button">Копировать</button>
+            </div>
+            <p class="task-desc">${formatCode(task.text)}</p>
+          `;
+          const btn = card.querySelector(".copy-btn");
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(plainForCopy);
+              btn.textContent = "Скопировано";
+              setTimeout(() => (btn.textContent = "Копировать"), 1400);
+            } catch {
+              btn.textContent = "Ошибка";
+            }
+          });
+          grid.appendChild(card);
+        });
+
+        if (filteredTasks.length > 0) {
+          app.appendChild(sectionEl);
+        }
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTopic = btn.dataset.topic;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDiff = btn.dataset.diff;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
