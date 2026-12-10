@@ -1,0 +1,32 @@
+class Potion:
+    def __init__(self, name, weight, price):
+        self.name = name
+        self.weight = weight
+        self.price = price
+
+
+
+class Satchel:
+    def __init__(self, max_weight, max_slots):
+        self.potions = []
+        self.max_weight = max_weight
+        self.max_slots = max_slots
+
+
+class Alchemist:
+    def __init__(self, name, coins, max_weight, max_slots):
+        self.name = name
+        self.coins = coins
+        self.satchel = Satchel(max_weight, max_slots)
+
+
+    def __str__(self):
+        return f"Name: {self.name}. Coins: {self.coins}. Satchel = {self.satchel.potions}"
+
+if __name__ == "__main__":
+    mara = Alchemist("Мара", coins=20, max_weight=5.0, max_slots=4)
+    darius = Alchemist("Дарий", coins=50, max_weight=3.0, max_slots=2)
+
+    print(mara)
+    print(darius)
+
