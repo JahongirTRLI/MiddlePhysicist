@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Задача по Python ООП: Рюкзак алхимика и обмен</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-alt: #0b1120;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      color: #f8fafc;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: #f8fafc;
+    }
+
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--card-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-size: 0.9em;
+    }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 16px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+    }
+
+    details {
+      margin-top: 12px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ok);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Python ООП • Практика</span>
+    <h1>Задача: Склад алхимика и торговля</h1>
+    <p class="lead">
+      Потренируйте хранение объектов в коллекции внутри класса, проверку условий и передачу состояния между объектами.
+    </p>
+
+    <section>
+      <h2>Условие</h2>
+      <p>
+        Создайте небольшую модель торговли между персонажами. У каждого персонажа есть кошелёк с монетами и сумка,
+        в которую помещается ограниченное количество предметов (по весу и по числу слотов).
+      </p>
+    </section>
+
+    <section>
+      <h2>Какие классы и методы нужно реализовать</h2>
+      <ol>
+        <li>
+          <strong>Класс <code>Potion</code> (зелье):</strong>
+          <ul>
+            <li>Атрибуты: <code>name</code> (строка), <code>weight</code> (число &gt; 0), <code>price</code> (целое число &ge; 0).</li>
+            <li>Метод <code>__str__(self)</code> — возвращает строку вида <code>"Зелье маны (0.3 кг, 15 монет)"</code>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Класс <code>Satchel</code> (сумка-коллекция):</strong>
+          <ul>
+            <li>Внутри хранит список объектов <code>Potion</code>, максимальный вес <code>max_weight</code> и максимальное число предметов <code>max_slots</code>.</li>
+            <li><code>total_weight(self)</code> — возвращает суммарный вес всех зелий.</li>
+            <li><code>can_store(self, potion)</code> — проверяет, не превысит ли добавление зелья ни <code>max_weight</code>, ни <code>max_slots</code>.</li>
+            <li><code>put(self, potion)</code> — кладёт зелье, если <code>can_store(potion)</code> истинно, и возвращает <code>True</code>; иначе возвращает <code>False</code>.</li>
+            <li><code>take_out(self, name)</code> — находит зелье по имени (без учёта регистра), удаляет из сумки и возвращает объект <code>Potion</code> (или <code>None</code>, если не найдено).</li>
+            <li><code>__len__(self)</code> — возвращает количество зелий в сумке.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Класс <code>Alchemist</code> (персонаж):</strong>
+          <ul>
+            <li>Атрибуты: <code>name</code>, <code>coins</code> (монеты), <code>satchel</code> (экземпляр <code>Satchel</code>).</li>
+            <li><code>collect(self, potion)</code> — пытается положить зелье в сумку и возвращает текстовый результат операции.</li>
+            <li><code>sell_to(self, potion_name, buyer)</code> — продаёт зелье с именем <code>potion_name</code> другому объекту <code>Alchemist</code> (<code>buyer</code>).</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Краевые случаи, которые нужно учесть при продаже</h2>
+      <ul>
+        <li>У продавца нет зелья с таким названием — сделка отменяется.</li>
+        <li>У покупателя не хватает монет (<code>buyer.coins &lt; potion.price</code>) — сделка отменяется, монеты и зелье не меняются.</li>
+        <li>В сумке покупателя не хватает веса или свободного слота — сделка отменяется, зелье остаётся у продавца.</li>
+        <li>Если всё прошло успешно: зелье переходит из сумки продавца в сумку покупателя, покупатель теряет <code>potion.price</code> монет, продавец получает <code>potion.price</code> монет.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Пример проверки</h2>
+      <pre><code>if __name__ == "__main__":
+    mara = Alchemist("Мара", coins=20, max_weight=5.0, max_slots=4)
+    darius = Alchemist("Дарий", coins=50, max_weight=3.0, max_slots=2)
+
+    heal = Potion("Зелье лечения", 0.5, 15)
+    fire = Potion("Огненный эликсир", 1.2, 30)
+
+    print(mara.collect(heal))
+    print(mara.collect(fire))
+    print(mara.sell_to("Огненный эликсир", darius))
+    print("Монет у Мары:", mara.coins, "| у Дария:", darius.coins)
+    print("Зелий у Мары:", len(mara.satchel), "| у Дария:", len(darius.satchel))</code></pre>
+
+      <details>
+        <summary>Подсказка по архитектуре</summary>
+        <p>
+          В <code>sell_to</code> сначала найдите зелье у продавца (не удаляя его сразу), проверьте монеты покупателя и <code>buyer.satchel.can_store(potion)</code>.
+          Только после всех проверок извлеките зелье у продавца, обновите <code>coins</code> у обоих и положите зелье покупателю.
+        </p>
+      </details>
+    </section>
+  </div>
+</body>
+</html>
