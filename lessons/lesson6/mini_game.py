@@ -15,15 +15,25 @@ class Satchel:
         self.max_weight = max_weight
         self.max_items = max_items
 
-    def add_potion(self, potion):
-        self.potions.append(potion)
+    def put(self, potion):
+        if self.can_store(potion):
+            self.potions.append(potion)
+            return True
+        else:
+            return False
 
     def total_weight(self):
         sum = 0
         for p in self.potions:
             sum += p.weight
-
         return sum
+
+    def number_of_items(self):
+        return len(self.potions)
+
+    def can_store(self, potion):
+       return ((self.total_weight() + potion.weight < self.max_weight)
+               and (self.max_items > self.number_of_items()))
 
 class Alchemist:
     def __init__(self, name, coins, max_weight, max_items):
@@ -41,14 +51,13 @@ if __name__ == "__main__":
     z3 = Potion('интеллект', 0.5, 75)
     z4 = Potion('магия', 0.5, 75)
 
-    smk = Satchel(1000, 20)
+    smk = Satchel(4, 3)
 
-    smk.add_potion(z1)
-    smk.add_potion(z2)
-    smk.add_potion(z3)
-    smk.add_potion(z4)
+    print(smk.put(z1))
+    print(smk.put(z2))
+    print(smk.put(z3))
+    print(smk.put(z4))
 
-    print(smk.total_weight())
 
 
 
