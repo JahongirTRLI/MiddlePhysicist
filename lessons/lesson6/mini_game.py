@@ -4,6 +4,9 @@ class Potion:
         self.weight = weight
         self.price = price
 
+    def __str__(self):
+        return f"Зелье {self.name} ({self.weight} кг, {self.price} монет)"
+
 
 
 class Satchel:
@@ -24,9 +27,17 @@ class Alchemist:
         return f"Name: {self.name}. Coins: {self.coins}. Satchel = {self.satchel.potions}"
 
 if __name__ == "__main__":
+    '''
     mara = Alchemist("Мара", coins=20, max_weight=5.0, max_slots=4)
     darius = Alchemist("Дарий", coins=50, max_weight=3.0, max_slots=2)
 
-    print(mara)
-    print(darius)
+ #   print(mara)
+ #   print(darius)
+    '''
+    z1 = Potion('ловкость', 1, 100)
+    z2 = Potion('сила', 0.5, 75)
+
+    print(z1)
+    print(z2)
+
 
