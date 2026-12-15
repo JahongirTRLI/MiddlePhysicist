@@ -35,6 +35,23 @@ class Satchel:
        return ((self.total_weight() + potion.weight < self.max_weight)
                and (self.max_items > self.number_of_items()))
 
+    def take_out(self, name):
+        for i, p in enumerate(self.potions):
+            if p.name.lower() == name.lower():
+                return self.potions.pop(i)
+        return None
+
+    def show_satchel(self):
+        for p in self.potions:
+            print(p)
+
+    def __len__(self):
+        return len(self.potions)
+
+
+
+
+
 class Alchemist:
     def __init__(self, name, coins, max_weight, max_items):
         self.name = name
@@ -51,12 +68,26 @@ if __name__ == "__main__":
     z3 = Potion('интеллект', 0.5, 75)
     z4 = Potion('магия', 0.5, 75)
 
-    smk = Satchel(4, 3)
+    smk = Satchel(4, 5)
 
-    print(smk.put(z1))
-    print(smk.put(z2))
-    print(smk.put(z3))
-    print(smk.put(z4))
+    smk.put(z1)
+    smk.put(z2)
+    smk.put(z3)
+    smk.put(z4)
+
+    print("___Посмотрим содержимое___")
+    smk.show_satchel()
+
+    print("___Удалим сила___")
+    p = smk.take_out('СИЛА')
+    print(p)
+
+    print("___Посмотрим содержимое___")
+    smk.show_satchel()
+    print(len(smk))
+
+
+
 
 
 
