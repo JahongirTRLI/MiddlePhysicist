@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Домашнее задание по ООП: Зоомагазин</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .attrs {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    ol {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      color: #0f172a;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">ООП • Домашнее задание</span>
+      <h1>Проект «Зоомагазин»</h1>
+      <p class="subtitle">
+        Реализуйте два связанных класса: <code>Animal</code> и <code>PetShop</code>. Магазин хранит список животных, управляет балансом и проводит операции покупки, продажи и ухода за питомцами.
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Класс <code>Animal</code> (Зверь)</h2>
+      <div class="attrs">
+        <strong>Атрибуты:</strong> <code>name</code> (кличка), <code>species</code> (вид), <code>price</code> (цена), <code>hunger</code> (сытость, 0–100), <code>happiness</code> (настроение, 0–100).
+      </div>
+      <ol>
+        <li><code>make_sound()</code> — возвращает или выводит звук животного в зависимости от его вида.</li>
+        <li><code>eat(food_amount)</code> — кормит животное и увеличивает уровень сытости (не выше максимума).</li>
+        <li><code>play()</code> — повышает настроение животного, но немного снижает уровень сытости.</li>
+        <li><code>get_status()</code> — возвращает или выводит текущее состояние животного: имя, вид, цену, сытость и настроение.</li>
+        <li><code>apply_discount(percent)</code> — уменьшает цену животного на заданный процент.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>2. Класс <code>PetShop</code> (Зоомагазин)</h2>
+      <div class="attrs">
+        <strong>Атрибуты:</strong> <code>name</code> (название магазина), <code>balance</code> (денежный баланс), <code>animals</code> (список или коллекция животных в наличии).
+      </div>
+      <ol>
+        <li><code>buy_animal(animal)</code> — покупает животное в магазин, если хватает <code>balance</code>, списывает деньги и добавляет зверя в список.</li>
+        <li><code>sell_animal(animal_name)</code> — находит животное по имени, удаляет из списка наличия и прибавляет его цену к <code>balance</code>.</li>
+        <li><code>show_inventory()</code> — выводит список всех животных, находящихся сейчас в магазине.</li>
+        <li><code>find_by_species(species)</code> — находит и возвращает животных указанного вида.</li>
+        <li><code>find_by_budget(max_price)</code> — находит и возвращает животных, цена которых не превышает <code>max_price</code>.</li>
+        <li><code>feed_all()</code> — списывает средства на корм и вызывает метод кормления у всех животных в магазине.</li>
+        <li><code>play_with_all()</code> — вызывает метод игры у каждого животного в магазине.</li>
+        <li><code>calculate_assets_value()</code> — подсчитывает суммарную стоимость всех животных, находящихся в наличии.</li>
+        <li><code>get_most_expensive_animal()</code> — находит самого дорогого животного в текущем ассортименте.</li>
+        <li><code>get_financial_report()</code> — выводит сводку: текущий баланс, число животных и общую стоимость ассортимента.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. Дополнительные идеи (по желанию)</h2>
+      <ul>
+        <li>Добавлять торговую наценку при выставлении купленного животного на продажу.</li>
+        <li>Сделать консольное меню для проверки всех методов в интерактивном режиме.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

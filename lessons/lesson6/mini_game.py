@@ -53,14 +53,17 @@ class Satchel:
 
 
 class Alchemist:
-    def __init__(self, name, coins, max_weight, max_items):
+    def __init__(self, name, satchel=None):
         self.name = name
-        self.coins = coins
-        self.satchel = Satchel(max_weight, max_items)
+
+        if satchel is None:
+            self.satchel = Satchel(10, 5)
+        else:
+            self.satchel = satchel
 
 
     def __str__(self):
-        return f"Name: {self.name}. Coins: {self.coins}. Satchel = {self.satchel.potions}"
+        return f"Name: {self.name}. Satchel size = {len(self.satchel)}"
 
 if __name__ == "__main__":
     z1 = Potion('ловкость', 1, 100)
@@ -75,16 +78,12 @@ if __name__ == "__main__":
     smk.put(z3)
     smk.put(z4)
 
-    print("___Посмотрим содержимое___")
-    smk.show_satchel()
 
-    print("___Удалим сила___")
-    p = smk.take_out('СИЛА')
-    print(p)
+    warrior = Alchemist('Воин')
+    mag = Alchemist("Маг", smk)
 
-    print("___Посмотрим содержимое___")
-    smk.show_satchel()
-    print(len(smk))
+    print(warrior)
+    print(mag)
 
 
 
