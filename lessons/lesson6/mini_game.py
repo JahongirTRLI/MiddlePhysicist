@@ -15,6 +15,9 @@ class Satchel:
         self.max_weight = max_weight
         self.max_items = max_items
 
+    def add_potion(self, potion):
+        self.potions.append(potion)
+
     def total_weight(self):
         sum = 0
         for p in self.potions:
@@ -33,19 +36,21 @@ class Alchemist:
         return f"Name: {self.name}. Coins: {self.coins}. Satchel = {self.satchel.potions}"
 
 if __name__ == "__main__":
-    '''
-    mara = Alchemist("Мара", coins=20, max_weight=5.0, max_slots=4)
-    darius = Alchemist("Дарий", coins=50, max_weight=3.0, max_slots=2)
-
- #   print(mara)
- #   print(darius)
-    '''
     z1 = Potion('ловкость', 1, 100)
     z2 = Potion('сила', 0.5, 75)
     z3 = Potion('интеллект', 0.5, 75)
     z4 = Potion('магия', 0.5, 75)
 
     smk = Satchel(1000, 20)
+
+    smk.add_potion(z1)
+    smk.add_potion(z2)
+    smk.add_potion(z3)
+    smk.add_potion(z4)
+
+    print(smk.total_weight())
+
+
 
 
 
