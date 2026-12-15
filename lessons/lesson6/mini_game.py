@@ -10,17 +10,23 @@ class Potion:
 
 
 class Satchel:
-    def __init__(self, max_weight, max_slots):
+    def __init__(self, max_weight, max_items):
         self.potions = []
         self.max_weight = max_weight
-        self.max_slots = max_slots
+        self.max_items = max_items
 
+    def total_weight(self):
+        sum = 0
+        for p in self.potions:
+            sum += p.weight
+
+        return sum
 
 class Alchemist:
-    def __init__(self, name, coins, max_weight, max_slots):
+    def __init__(self, name, coins, max_weight, max_items):
         self.name = name
         self.coins = coins
-        self.satchel = Satchel(max_weight, max_slots)
+        self.satchel = Satchel(max_weight, max_items)
 
 
     def __str__(self):
@@ -36,8 +42,10 @@ if __name__ == "__main__":
     '''
     z1 = Potion('ловкость', 1, 100)
     z2 = Potion('сила', 0.5, 75)
+    z3 = Potion('интеллект', 0.5, 75)
+    z4 = Potion('магия', 0.5, 75)
 
-    print(z1)
-    print(z2)
+    smk = Satchel(1000, 20)
+
 
 
